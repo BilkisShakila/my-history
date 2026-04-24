@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cerita bichisee — Buku Harian Pribadiku</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FDF6EC;--warm:#F5E6CC;--warm2:#EDD9B0;
+  --gold:#C9934A;--gold-dark:#9B6B2F;--gold-light:#E8B87A;
+  --ink:#2C1810;--ink-light:#5C3D2E;--ink-muted:#8B6555;
+  --paper:#FAF0E0;--border:#E0C89A;--border-light:#EDD9B5;
+  --sage:#6B9070;--rose:#C97A72;--sky:#5B8FAA;--lav:#7A6EA0;
+  --shadow:rgba(44,24,16,.12);
+}
+html,body{height:100%}
+body{font-family:'Lora',Georgia,serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden}
+.page{display:none;min-height:100vh;flex-direction:column;animation:fadeIn .35s ease}
+.page.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.nav{background:var(--ink);padding:0 2rem;display:flex;align-items:center;height:58px;position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(201,147,74,.25)}
+.nav-logo{font-family:'Playfair Display',serif;color:var(--warm);font-size:1.15rem;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:.25rem;margin-left:auto;align-items:center}
+.nl{padding:.42rem .95rem;border-radius:6px;font-family:'Lora',serif;font-size:.82rem;color:var(--warm);opacity:.6;cursor:pointer;border:none;background:none;transition:all .18s;display:flex;align-items:center;gap:5px}
+.nl:hover{opacity:1;background:rgba(255,255,255,.07)}
+.nl.on{opacity:1;background:rgba(201,147,74,.18);color:var(--gold-light);border:1px solid rgba(201,147,74,.22)}
+.nav-cta{margin-left:.7rem;padding:.42rem 1.1rem;background:var(--gold);color:var(--ink);border:none;border-radius:6px;font-family:'Lora',serif;font-size:.82rem;font-weight:500;cursor:pointer;transition:background .18s}
+.nav-cta:hover{background:var(--gold-light)}
+
+/* ─ HOME ─ */
+.hero{background:linear-gradient(135deg,#2C1810 0%,#3D2418 40%,#5C3D2E 100%);padding:3rem 3rem 2.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9934A' fill-opacity='0.06'%3E%3Cpath d='M40 0C40 0 40 40 0 40C40 40 40 80 40 80C40 80 40 40 80 40C40 40 40 0 40 0Z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;max-width:900px;position:relative}
+.hero-tag{font-family:'Playfair Display',serif;color:rgba(245,230,204,.5);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.4rem}
+.hero-h{font-family:'Playfair Display',serif;color:var(--warm);font-size:2.2rem;font-weight:700;line-height:1.15;margin-bottom:.8rem}
+.hero-h em{color:var(--gold);font-style:italic}
+.hero-q{color:rgba(245,230,204,.55);font-size:.85rem;font-style:italic;line-height:1.7;border-left:2px solid var(--gold);padding-left:.9rem;margin-top:.9rem}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;align-content:start}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(201,147,74,.18);border-radius:10px;padding:.9rem 1rem}
+.stat-n{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--gold-light);line-height:1}
+.stat-l{font-size:.68rem;color:rgba(245,230,204,.45);margin-top:.25rem;text-transform:uppercase;letter-spacing:.1em}
+.dash-body{padding:2rem 3rem;flex:1;display:grid;grid-template-columns:1.6fr 1fr;gap:2rem}
+.sec-label{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--ink-light);margin-bottom:.9rem;display:flex;align-items:center;gap:8px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border-light)}
+.rn-item{display:flex;gap:11px;padding:.85rem;border-radius:10px;border:1px solid var(--border-light);margin-bottom:.6rem;background:var(--paper);cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+.rn-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);opacity:0;transition:opacity .18s}
+.rn-item:hover{background:var(--warm);border-color:var(--border)}
+.rn-item:hover::before{opacity:1}
+.rn-thumb{width:50px;height:50px;border-radius:7px;object-fit:cover;flex-shrink:0;border:1px solid var(--border)}
+.rn-icon{width:50px;height:50px;border-radius:7px;background:var(--warm2);border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.rn-title{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:.15rem}
+.rn-date{font-size:.68rem;color:var(--ink-muted);font-style:italic;margin-bottom:.2rem}
+.rn-prev{font-size:.75rem;color:var(--ink-light);line-height:1.45;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.mood-box{background:var(--paper);border:1px solid var(--border-light);border-radius:11px;padding:1.1rem;margin-bottom:1rem}
+.mood-row{display:flex;align-items:center;gap:9px;margin-bottom:.6rem}
+.mood-em{font-size:1rem;width:22px;text-align:center}
+.mood-bw{flex:1;height:7px;background:var(--warm);border-radius:4px;overflow:hidden}
+.mood-bf{height:100%;border-radius:4px;transition:width .7s ease}
+.mood-cn{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--ink-muted);min-width:18px;text-align:right}
+.cal-wrap{display:flex;gap:3px;flex-wrap:wrap;margin-top:.4rem}
+.cal-d{width:17px;height:17px;border-radius:3px;background:var(--warm2);border:1px solid var(--border-light);cursor:default;transition:transform .1s}
+.cal-d.has{background:var(--gold);border-color:var(--gold-dark)}
+.cal-d:hover{transform:scale(1.3)}
+.inspo-box{background:var(--paper);border:1px solid var(--border-light);border-radius:11px;padding:1.1rem}
+.inspo-txt{font-size:.84rem;color:var(--ink-muted);font-style:italic;line-height:1.7;transition:opacity .3s}
+.inspo-btn{margin-top:.7rem;padding:.3rem .75rem;border:1px solid var(--border);border-radius:5px;background:var(--cream);font-family:'Lora',serif;font-size:.73rem;color:var(--ink-light);cursor:pointer;transition:all .15s}
+.inspo-btn:hover{background:var(--ink);color:var(--warm);border-color:var(--ink)}
+.empty-dash{text-align:center;padding:1.8rem;color:var(--ink-muted);font-size:.83rem;font-style:italic;border:1px dashed var(--border);border-radius:10px}
+
+/* ─ CATATAN PAGE ─ */
+.write-wrap{display:grid;grid-template-columns:290px 1fr;flex:1}
+.sidebar{border-right:1px solid var(--border);background:var(--paper);display:flex;flex-direction:column;height:calc(100vh - 58px);position:sticky;top:58px}
+.sb-head{padding:1rem;border-bottom:1px solid var(--border);background:var(--warm)}
+.btn-new{width:100%;padding:.58rem;background:var(--ink);color:var(--warm);border:none;border-radius:7px;font-family:'Lora',serif;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .18s}
+.btn-new:hover{background:var(--ink-light)}
+.sb-search{position:relative;margin-top:.65rem}
+.sb-search input{width:100%;padding:.42rem .75rem .42rem 1.8rem;border:1px solid var(--border);border-radius:20px;background:var(--cream);font-family:'Lora',serif;font-size:.76rem;color:var(--ink);outline:none}
+.sb-search::before{content:'⌕';position:absolute;left:.6rem;top:50%;transform:translateY(-50%);font-size:.95rem;color:var(--ink-muted)}
+.sb-scroll{flex:1;overflow-y:auto;padding:.65rem}
+.ni{padding:.75rem;border-radius:8px;border:1px solid var(--border-light);margin-bottom:.45rem;cursor:pointer;background:var(--cream);transition:all .17s;position:relative}
+.ni:hover{background:var(--warm);border-color:var(--border)}
+.ni.on{background:var(--warm);border-left:3px solid var(--gold);border-color:var(--gold)}
+.ni-head{display:flex;align-items:center;gap:7px;margin-bottom:.3rem}
+.ni-thumb{width:28px;height:28px;border-radius:4px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
+.ni-icon{width:28px;height:28px;border-radius:4px;background:var(--warm2);border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
+.ni-title{font-family:'Playfair Display',serif;font-size:.82rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.ni-date{font-size:.65rem;color:var(--ink-muted);font-style:italic;margin-bottom:.15rem}
+.ni-prev{font-size:.7rem;color:var(--ink-light);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ni-actions{position:absolute;top:8px;right:8px;display:none;gap:4px}
+.ni:hover .ni-actions{display:flex}
+.ni-act{width:24px;height:24px;border-radius:4px;border:1px solid var(--border);background:var(--cream);cursor:pointer;font-size:.68rem;display:flex;align-items:center;justify-content:center;transition:all .14s}
+.ni-act.edit:hover{background:var(--sky);color:white;border-color:var(--sky)}
+.ni-act.del:hover{background:var(--rose);color:white;border-color:var(--rose)}
+.ed-area{display:flex;flex-direction:column;height:calc(100vh - 58px);overflow:hidden}
+.ed-bar{padding:.75rem 1.4rem;border-bottom:1px solid var(--border);background:var(--warm);display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.bar-btn{padding:.32rem .7rem;border:1px solid var(--border);border-radius:6px;background:var(--cream);color:var(--ink-light);font-family:'Lora',serif;font-size:.76rem;cursor:pointer;transition:all .14s;display:flex;align-items:center;gap:4px}
+.bar-btn:hover{background:var(--ink);color:var(--warm);border-color:var(--ink)}
+.bar-btn.save:hover{background:var(--sage);border-color:var(--sage);color:white}
+.bar-btn.del:hover{background:var(--rose);border-color:var(--rose);color:white}
+.mood-strip{display:flex;gap:3px;margin-left:auto}
+.mp{width:29px;height:29px;border-radius:50%;border:2px solid transparent;cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;background:none;transition:all .14s}
+.mp:hover{transform:scale(1.2);border-color:var(--gold)}
+.mp.on{border-color:var(--gold-dark);background:var(--warm2);transform:scale(1.1)}
+.ed-scroll{flex:1;overflow-y:auto;padding:1.8rem 2.5rem;background:var(--cream)}
+.paper{max-width:680px;margin:0 auto;background:white;border-radius:2px;padding:2.5rem 3rem;border:1px solid var(--border-light);box-shadow:0 2px 20px var(--shadow),0 1px 3px rgba(0,0,0,.06);position:relative}
+.paper::before{content:'';position:absolute;top:0;bottom:0;left:3rem;width:1px;background:rgba(100,160,220,.14);pointer-events:none}
+.paper-lines{position:absolute;top:2.5rem;bottom:2.5rem;left:0;right:0;background:repeating-linear-gradient(to bottom,transparent,transparent calc(1.9rem - 1px),rgba(180,200,220,.1) calc(1.9rem - 1px),rgba(180,200,220,.1) 1.9rem);pointer-events:none;border-radius:2px}
+.ed-meta{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--ink-muted);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.pill{background:var(--warm);border:1px solid var(--border);border-radius:20px;padding:2px 9px;font-family:'Lora',serif;font-size:.7rem;color:var(--ink-light);font-style:italic;display:none}
+.ed-title{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--ink);border:none;background:transparent;width:100%;outline:none;margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid var(--border-light);line-height:1.2;position:relative;z-index:1}
+.ed-title::placeholder{color:rgba(139,101,85,.38);font-style:italic}
+.photo-zone{margin-bottom:1rem;position:relative;display:none}
+.photo-zone.show{display:block}
+.pimg{width:100%;max-height:240px;object-fit:cover;border-radius:7px;border:1px solid var(--border);display:none}
+.pimg.show{display:block}
+.pdrop{border:2px dashed var(--border);border-radius:8px;padding:1.8rem;text-align:center;cursor:pointer;transition:all .18s;background:var(--paper)}
+.pdrop:hover{border-color:var(--gold);background:var(--warm)}
+.pdrop p{font-size:.78rem;color:var(--ink-muted);margin-top:.35rem;font-style:italic}
+.prem{position:absolute;top:8px;right:8px;background:rgba(44,24,16,.72);color:white;border:none;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:.68rem;display:flex;align-items:center;justify-content:center}
+.ed-body{font-family:'Lora',serif;font-size:.97rem;line-height:1.9;color:var(--ink);border:none;background:transparent;width:100%;resize:none;outline:none;min-height:280px;position:relative;z-index:1}
+.ed-body::placeholder{color:rgba(139,101,85,.38);font-style:italic}
+.label-row{display:flex;align-items:center;gap:.5rem;margin-top:1.3rem;padding-top:.9rem;border-top:1px solid var(--border-light)}
+.label-row input{border:1px solid var(--border);border-radius:20px;padding:.28rem .75rem;font-family:'Lora',serif;font-size:.76rem;color:var(--ink);background:var(--cream);outline:none;width:155px}
+.no-note{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.9rem;padding:3rem;text-align:center}
+.no-note .ic{font-size:3.2rem;opacity:.28}
+.no-note h3{font-family:'Playfair Display',serif;color:var(--ink-light);font-size:1.2rem}
+.no-note p{font-size:.83rem;color:var(--ink-muted);font-style:italic}
+
+/* ─ GALERI ─ */
+.gal-head{background:linear-gradient(160deg,var(--ink) 0%,#3D2418 100%);padding:2.2rem 3rem;position:relative;overflow:hidden}
+.gal-head::after{content:'✦';position:absolute;right:3rem;top:50%;transform:translateY(-50%);font-size:8rem;color:var(--gold);opacity:.05}
+.gal-head h2{font-family:'Playfair Display',serif;color:var(--warm);font-size:1.7rem;font-weight:700}
+.gal-head p{color:var(--gold);font-size:.83rem;font-style:italic;margin-top:.25rem}
+.gal-filters{padding:.85rem 3rem;border-bottom:1px solid var(--border-light);background:var(--warm);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.fb{padding:.3rem .9rem;border:1px solid var(--border);border-radius:20px;font-family:'Lora',serif;font-size:.76rem;color:var(--ink-light);cursor:pointer;background:var(--cream);transition:all .14s}
+.fb:hover,.fb.on{background:var(--ink);color:var(--warm);border-color:var(--ink)}
+.gal-body{padding:1.8rem 3rem;flex:1}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem}
+.gc{border-radius:10px;overflow:hidden;border:1px solid var(--border-light);background:var(--paper);cursor:pointer;transition:all .2s;position:relative}
+.gc:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow);border-color:var(--border)}
+.gc-img{height:170px;overflow:hidden;background:var(--warm2);display:flex;align-items:center;justify-content:center;font-size:2.8rem;position:relative}
+.gc-img img{width:100%;height:100%;object-fit:cover;transition:transform .28s}
+.gc:hover .gc-img img{transform:scale(1.05)}
+.gc-mood{position:absolute;top:7px;right:7px;background:rgba(255,255,255,.85);border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.gc-actions{position:absolute;top:7px;left:7px;display:none;gap:4px}
+.gc:hover .gc-actions{display:flex}
+.gca{width:26px;height:26px;border-radius:5px;border:none;cursor:pointer;font-size:.75rem;display:flex;align-items:center;justify-content:center;transition:all .14s}
+.gca.edit{background:rgba(91,143,170,.85);color:white}
+.gca.del{background:rgba(201,122,114,.85);color:white}
+.gca:hover{transform:scale(1.12)}
+.gc-info{padding:.8rem .95rem}
+.gc-title{font-family:'Playfair Display',serif;font-size:.87rem;font-weight:600;color:var(--ink);margin-bottom:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-date{font-size:.68rem;color:var(--ink-muted);font-style:italic;margin-bottom:.35rem}
+.gc-snip{font-size:.73rem;color:var(--ink-light);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gc-tag{display:inline-block;margin-top:.45rem;background:var(--warm);border:1px solid var(--border-light);border-radius:10px;padding:2px 7px;font-size:.65rem;color:var(--ink-muted);font-style:italic}
+.gal-empty{text-align:center;padding:4rem 2rem;color:var(--ink-muted);font-style:italic}
+.gal-empty .ic{font-size:3rem;display:block;margin-bottom:1rem;opacity:.32}
+
+/* ─ MODALS ─ */
+.overlay{display:none;position:fixed;inset:0;background:rgba(20,10,5,.85);z-index:500;align-items:center;justify-content:center;padding:1.5rem;animation:fadeIn .22s ease}
+.overlay.open{display:flex}
+.modal{background:var(--paper);border-radius:14px;max-width:620px;width:100%;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal-head{padding:1.4rem 1.6rem 1rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-light)}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--ink)}
+.modal-close{background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--ink-muted);line-height:1;padding:.1rem .3rem}
+.modal-close:hover{color:var(--ink)}
+.modal-body{padding:1.4rem 1.6rem}
+.form-row{margin-bottom:1.1rem}
+.form-label{display:block;font-size:.78rem;color:var(--ink-muted);margin-bottom:.4rem;font-family:'Lora',serif;font-weight:500}
+.form-input,.form-ta{width:100%;padding:.55rem .85rem;border:1px solid var(--border);border-radius:7px;font-family:'Lora',serif;font-size:.88rem;color:var(--ink);background:var(--cream);outline:none;transition:border .15s}
+.form-input:focus,.form-ta:focus{border-color:var(--gold)}
+.form-ta{resize:vertical;min-height:130px;line-height:1.8}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.1rem}
+.mood-form-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:.4rem}
+.mf{width:36px;height:36px;border-radius:50%;border:2px solid var(--border);cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;background:var(--cream);transition:all .14s}
+.mf:hover{border-color:var(--gold);transform:scale(1.1)}
+.mf.on{border-color:var(--gold-dark);background:var(--warm2)}
+.photo-form-area{border:2px dashed var(--border);border-radius:8px;overflow:hidden;cursor:pointer;transition:border .18s;position:relative;min-height:80px}
+.photo-form-area:hover{border-color:var(--gold)}
+.pfi{width:100%;max-height:180px;object-fit:cover;display:none}
+.pfi.show{display:block}
+.photo-form-placeholder{padding:1.5rem;text-align:center;color:var(--ink-muted);font-size:.8rem;font-style:italic}
+.photo-form-placeholder .ic{font-size:1.8rem;display:block;margin-bottom:.3rem}
+.pfc{position:absolute;top:7px;right:7px;background:rgba(44,24,16,.72);color:white;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:.65rem;display:flex;align-items:center;justify-content:center}
+.modal-foot{padding:1rem 1.6rem 1.4rem;display:flex;gap:.7rem;justify-content:flex-end;border-top:1px solid var(--border-light)}
+.btn-cancel{padding:.5rem 1.2rem;border:1px solid var(--border);border-radius:7px;font-family:'Lora',serif;font-size:.83rem;color:var(--ink-light);background:var(--cream);cursor:pointer;transition:all .14s}
+.btn-cancel:hover{background:var(--warm)}
+.btn-submit{padding:.5rem 1.4rem;background:var(--gold);color:var(--ink);border:none;border-radius:7px;font-family:'Lora',serif;font-size:.83rem;font-weight:500;cursor:pointer;transition:background .14s}
+.btn-submit:hover{background:var(--gold-light)}
+.del-modal{background:var(--paper);border-radius:12px;max-width:400px;width:100%;padding:2rem;text-align:center;box-shadow:0 16px 50px rgba(0,0,0,.3)}
+.del-icon{font-size:2.5rem;margin-bottom:.8rem}
+.del-h{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:.5rem}
+.del-p{font-size:.83rem;color:var(--ink-muted);font-style:italic;line-height:1.6;margin-bottom:1.3rem}
+.del-btns{display:flex;gap:.7rem;justify-content:center}
+.btn-del-no{padding:.48rem 1.2rem;border:1px solid var(--border);border-radius:7px;font-family:'Lora',serif;font-size:.82rem;color:var(--ink-light);background:var(--cream);cursor:pointer}
+.btn-del-yes{padding:.48rem 1.2rem;background:var(--rose);color:white;border:none;border-radius:7px;font-family:'Lora',serif;font-size:.82rem;cursor:pointer}
+.btn-del-yes:hover{background:#b56860}
+.lb{display:none;position:fixed;inset:0;background:rgba(20,10,5,.9);z-index:600;align-items:center;justify-content:center;padding:1.5rem;animation:fadeIn .22s ease}
+.lb.open{display:flex}
+.lb-inner{background:var(--paper);border-radius:13px;max-width:640px;width:100%;overflow:hidden;position:relative;max-height:90vh;overflow-y:auto}
+.lb-img{width:100%;max-height:320px;object-fit:cover;display:none}
+.lb-img.show{display:block}
+.lb-body{padding:1.5rem 1.7rem}
+.lb-tag{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem;font-size:.72rem;color:var(--ink-muted);font-style:italic}
+.lb-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+.lb-date{font-size:.75rem;color:var(--ink-muted);font-style:italic;margin-bottom:.9rem}
+.lb-text{font-size:.9rem;line-height:1.85;color:var(--ink-light);white-space:pre-wrap}
+.lb-close{position:absolute;top:11px;right:13px;background:rgba(44,24,16,.65);color:white;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:.75rem;display:flex;align-items:center;justify-content:center}
+.lb-foot{padding:1rem 1.7rem 1.4rem;border-top:1px solid var(--border-light);display:flex;gap:.6rem}
+.lb-edit{padding:.42rem 1rem;border:1px solid var(--border);border-radius:6px;font-family:'Lora',serif;font-size:.78rem;color:var(--ink-light);background:var(--cream);cursor:pointer;transition:all .14s}
+.lb-edit:hover{background:var(--sky);color:white;border-color:var(--sky)}
+.lb-del{padding:.42rem 1rem;border:1px solid var(--rose);border-radius:6px;font-family:'Lora',serif;font-size:.78rem;color:var(--rose);background:var(--cream);cursor:pointer;transition:all .14s}
+.lb-del:hover{background:var(--rose);color:white}
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--warm);padding:.5rem 1.3rem;border-radius:20px;font-family:'Lora',serif;font-size:.8rem;font-style:italic;z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap}
+.toast.show{opacity:1}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">📖 Cerita<span>Bicihise</span></div>
+  <div class="nav-links">
+    <button class="nl on" id="navHome" onclick="goPage('home')">🏠 Beranda</button>
+    <button class="nl" id="navWrite" onclick="goPage('write')">✏️ Catatan</button>
+    <button class="nl" id="navGallery" onclick="goPage('gallery')">🖼️ Galeri</button>
+    <button class="nav-cta" onclick="openCreate()">+ Tulis Baru</button>
+  </div>
+</nav>
+
+<!-- PAGE 1: BERANDA -->
+<div class="page active" id="pageHome">
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">Selamat datang kembali</div>
+        <div class="hero-h">Buku Harian<br><em>Pribadiku</em> ✦</div>
+        <div class="hero-q" id="heroQ">"Menulis adalah cara paling jujur untuk berbicara dengan diriku sendiri."</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-n" id="sTot">0</div><div class="stat-l">Total Catatan</div></div>
+        <div class="stat"><div class="stat-n" id="sPic">0</div><div class="stat-l">Ada Foto</div></div>
+        <div class="stat"><div class="stat-n" id="sMood">—</div><div class="stat-l">Mood Terbaru</div></div>
+        <div class="stat"><div class="stat-n" id="sDays">0</div><div class="stat-l">Hari Menulis</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="dash-body">
+    <div>
+      <div class="sec-label">📋 Catatan Terbaru</div>
+      <div id="recentList"><div class="empty-dash">Belum ada catatan. Yuk mulai cerita hari ini! 🌸</div></div>
+      <div style="margin-top:1.2rem">
+        <div class="sec-label">📅 Aktivitas 30 Hari Terakhir</div>
+        <div class="cal-wrap" id="calWrap"></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-label">😊 Ringkasan Mood</div>
+      <div class="mood-box" id="moodBox"><div style="color:var(--ink-muted);font-size:.8rem;font-style:italic;text-align:center;padding:1rem 0">Belum ada data mood.</div></div>
+      <div>
+        <div class="sec-label">💡 Inspirasi Menulis</div>
+        <div class="inspo-box">
+          <div class="inspo-txt" id="inspoTxt"></div>
+          <button class="inspo-btn" onclick="newInspo()">↻ Inspirasi lain</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: CATATAN -->
+<div class="page" id="pageWrite">
+  <div class="write-wrap" style="flex:1">
+    <div class="sidebar">
+      <div class="sb-head">
+        <button class="btn-new" onclick="openCreate()">✏️ Catatan Baru</button>
+        <div class="sb-search"><input type="text" placeholder="Cari catatan..." id="sbQ" oninput="renderSB()" /></div>
+      </div>
+      <div class="sb-scroll" id="sbScroll"></div>
+    </div>
+    <div class="ed-area" id="edArea">
+      <div class="no-note" id="noNote">
+        <div class="ic">📝</div>
+        <h3>Pilih atau Buat Catatan</h3>
+        <p>Klik catatan di sebelah kiri, atau tekan "Tulis Baru" untuk memulai.</p>
+      </div>
+      <div id="edContent" style="display:none;flex-direction:column;flex:1;overflow:hidden">
+        <div class="ed-bar">
+          <button class="bar-btn save" onclick="saveInline()">💾 Simpan</button>
+          <button class="bar-btn" onclick="openEdit(currentId)">✏️ Edit</button>
+          <button class="bar-btn" onclick="togglePBar()">📷 Foto</button>
+          <input id="lblInp" placeholder="Label..." style="padding:.3rem .7rem;border:1px solid var(--border);border-radius:20px;font-family:'Lora',serif;font-size:.74rem;background:var(--cream);color:var(--ink);outline:none;width:110px" oninput="onLbl()" />
+          <div class="mood-strip">
+            <button class="mp" data-m="😊" onclick="pickM('😊',this)">😊</button>
+            <button class="mp" data-m="😢" onclick="pickM('😢',this)">😢</button>
+            <button class="mp" data-m="😤" onclick="pickM('😤',this)">😤</button>
+            <button class="mp" data-m="😌" onclick="pickM('😌',this)">😌</button>
+            <button class="mp" data-m="🥺" onclick="pickM('🥺',this)">🥺</button>
+            <button class="mp" data-m="🤗" onclick="pickM('🤗',this)">🤗</button>
+          </div>
+          <button class="bar-btn del" onclick="confirmDel(currentId)" style="margin-left:auto">🗑 Hapus</button>
+        </div>
+        <div class="ed-scroll">
+          <div class="paper">
+            <div class="paper-lines"></div>
+            <div class="ed-meta">
+              <span id="edDt"></span>
+              <span class="pill" id="edMP"></span>
+              <span class="pill" id="edLP"></span>
+            </div>
+            <input class="ed-title" type="text" id="edTit" placeholder="Judul catatan..." />
+            <div class="photo-zone" id="pZ">
+              <img class="pimg" id="pI" />
+              <div class="pdrop" id="pD">
+                <div style="font-size:1.9rem">📷</div>
+                <p>Klik untuk pilih foto kenangan</p>
+                <input type="file" accept="image/*" id="pF" style="display:none" onchange="handlePBar(event)" />
+              </div>
+              <button class="prem" id="pR" onclick="removePBar()" style="display:none">✕</button>
+            </div>
+            <textarea class="ed-body" id="edBod" placeholder="Ceritakan hari ini... semua perasaan, semua kenangan. Tidak ada yang salah di sini. 🌸" rows="13"></textarea>
+            <div class="label-row">
+              <span style="font-size:.73rem;color:var(--ink-muted)">Label:</span>
+              <span class="pill" id="lblD" style="display:inline-block">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: GALERI -->
+<div class="page" id="pageGallery">
+  <div class="gal-head">
+    <h2>✦ Galeri Kenangan</h2>
+    <p>Setiap foto menyimpan seribu kata yang tak terucap</p>
+  </div>
+  <div class="gal-filters">
+    <button class="fb on" onclick="setGF('all',this)">Semua</button>
+    <button class="fb" onclick="setGF('photo',this)">📷 Ada Foto</button>
+    <button class="fb" onclick="setGF('😊',this)">😊 Senang</button>
+    <button class="fb" onclick="setGF('😢',this)">😢 Sedih</button>
+    <button class="fb" onclick="setGF('😌',this)">😌 Tenang</button>
+    <button class="fb" onclick="setGF('😤',this)">😤 Kesal</button>
+    <button class="fb" onclick="setGF('🥺',this)">🥺 Haru</button>
+    <button class="fb" onclick="setGF('🤗',this)">🤗 Bahagia</button>
+  </div>
+  <div class="gal-body">
+    <div class="gal-grid" id="galGrid"></div>
+    <div class="gal-empty" id="galEmpty" style="display:none"><span class="ic">🖼️</span>Tidak ada catatan yang cocok.</div>
+  </div>
+</div>
+
+<!-- MODAL: CREATE / EDIT -->
+<div class="overlay" id="mOverlay" onclick="closeMOvlBg(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="mTitle">✏️ Tulis Catatan Baru</div>
+      <button class="modal-close" onclick="closeM()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-label">Judul Catatan</label>
+        <input class="form-input" type="text" id="fTit" placeholder="Apa yang ingin kamu ceritakan hari ini?" />
+      </div>
+      <div class="form-row">
+        <label class="form-label">Isi Curahan Hati</label>
+        <textarea class="form-ta" id="fBod" placeholder="Ceritakan saja semua... tidak ada yang menghakimi di sini ✨"></textarea>
+      </div>
+      <div class="form-row-2">
+        <div>
+          <label class="form-label">Label / Kategori</label>
+          <input class="form-input" type="text" id="fLbl" placeholder="contoh: keluarga, cinta..." />
+        </div>
+        <div>
+          <label class="form-label">Mood Hari Ini</label>
+          <div class="mood-form-strip">
+            <button class="mf" data-m="😊" onclick="setFM('😊',this)">😊</button>
+            <button class="mf" data-m="😢" onclick="setFM('😢',this)">😢</button>
+            <button class="mf" data-m="😤" onclick="setFM('😤',this)">😤</button>
+            <button class="mf" data-m="😌" onclick="setFM('😌',this)">😌</button>
+            <button class="mf" data-m="🥺" onclick="setFM('🥺',this)">🥺</button>
+            <button class="mf" data-m="🤗" onclick="setFM('🤗',this)">🤗</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Foto Kenangan (opsional)</label>
+        <div class="photo-form-area" id="pFA" onclick="document.getElementById('pFF').click()">
+          <img id="pFI" class="pfi" />
+          <div class="photo-form-placeholder" id="pFP"><span class="ic">📷</span>Klik untuk pilih foto dari perangkatmu</div>
+          <button class="pfc" id="pFC" onclick="clearFP(event)" style="display:none">✕</button>
+          <input type="file" accept="image/*" id="pFF" style="display:none" onchange="handleFP(event)" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeM()">Batal</button>
+      <button class="btn-submit" id="mSubmit" onclick="submitForm()">💾 Simpan Catatan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: HAPUS KONFIRMASI -->
+<div class="overlay" id="dOverlay" onclick="closeDOvlBg(event)">
+  <div class="del-modal">
+    <div class="del-icon">🗑️</div>
+    <div class="del-h">Hapus Catatan Ini?</div>
+    <div class="del-p">Catatan "<span id="dTit"></span>" akan dihapus permanen dan tidak bisa dikembalikan.</div>
+    <div class="del-btns">
+      <button class="btn-del-no" onclick="closeD()">Batalkan</button>
+      <button class="btn-del-yes" onclick="doDel()">Ya, Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX: BACA DETAIL -->
+<div class="lb" id="lbOvl" onclick="closeLbBg(event)">
+  <div class="lb-inner">
+    <img class="lb-img" id="lbImg" />
+    <div class="lb-body">
+      <div class="lb-tag"><span id="lbMd"></span><span id="lbLb"></span></div>
+      <div class="lb-title" id="lbTit"></div>
+      <div class="lb-date" id="lbDt"></div>
+      <div class="lb-text" id="lbTxt"></div>
+    </div>
+    <div class="lb-foot">
+      <button class="lb-edit" onclick="lbEdit()">✏️ Edit</button>
+      <button class="lb-del" onclick="lbDel()">🗑 Hapus</button>
+      <button class="btn-cancel" style="margin-left:auto" onclick="closeLb()">✕ Tutup</button>
+    </div>
+    <button class="lb-close" onclick="closeLb()">✕</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let notes = [], currentId = null, editingId = null, delTargetId = null, lbId = null;
+let galF = 'all', fMood = '', fPhoto = null, pBarOpen = false;
+
+const MOODS = ['😊','😢','😤','😌','🥺','🤗'];
+const MC = {'😊':'#6B9070','😢':'#5B8FAA','😤':'#C97A72','😌':'#7A6EA0','🥺':'#C9934A','🤗':'#7A9E7E'};
+const INSPO = [
+  "Apa hal terkecil hari ini yang membuatmu tersenyum?",
+  "Ceritakan satu momen yang ingin kamu ingat selamanya.",
+  "Apa yang sedang kamu khawatirkan? Tuangkan di sini.",
+  "Siapa orang yang kamu rindukan hari ini?",
+  "Apa satu hal yang kamu syukuri malam ini?",
+  "Bagaimana perasaanmu sekarang? Jujur saja.",
+  "Ceritakan mimpimu — yang tidur maupun yang terjaga.",
+  "Apa lagu yang cocok untuk hari ini, dan kenapa?",
+  "Hal apa yang membuatmu lelah? Boleh curhat di sini.",
+  "Bayangkan dirimu 5 tahun lagi — apa pesanmu untuk dia?",
+  "Ceritakan sesuatu yang kamu pelajari hari ini.",
+  "Apa yang membuatmu marah? Tulis tanpa menghakimi diri.",
+  "Kepada siapa kamu ingin berterima kasih hari ini?",
+  "Apa yang ingin kamu ubah dari hari ini jika bisa diulang?",
+  "Tulis surat kecil untuk dirimu sendiri.",
+];
+
+function load() { try { notes = JSON.parse(localStorage.getItem('rr4') || '[]'); } catch(e) { notes = []; } }
+function save() { try { localStorage.setItem('rr4', JSON.stringify(notes)); } catch(e) {} }
+function gid() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+
+const DAYS = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const MONS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const MONS_S = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function fFull(ts) { const d=new Date(ts); return `${DAYS[d.getDay()]}, ${d.getDate()} ${MONS[d.getMonth()]} ${d.getFullYear()} — ${p2(d.getHours())}:${p2(d.getMinutes())}`; }
+function fShort(ts) { const d=new Date(ts); return `${d.getDate()} ${MONS_S[d.getMonth()]} ${d.getFullYear()}`; }
+function p2(n) { return String(n).padStart(2,'0'); }
+
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nl').forEach(l=>l.classList.remove('on'));
+  document.getElementById('page'+id[0].toUpperCase()+id.slice(1)).classList.add('active');
+  document.getElementById('nav'+id[0].toUpperCase()+id.slice(1)).classList.add('on');
+  if(id==='home') renderHome();
+  if(id==='write') renderSB();
+  if(id==='gallery') renderGal();
+}
+
+function renderHome() {
+  document.getElementById('sTot').textContent=notes.length;
+  document.getElementById('sPic').textContent=notes.filter(n=>n.photo).length;
+  document.getElementById('sMood').textContent=notes.length?(notes[0].mood||'—'):'—';
+  document.getElementById('sDays').textContent=new Set(notes.map(n=>new Date(n.ts).toDateString())).size;
+  const rl=document.getElementById('recentList'), rec=notes.slice(0,5);
+  if(!rec.length){rl.innerHTML='<div class="empty-dash">Belum ada catatan. Yuk mulai cerita hari ini! 🌸</div>';}
+  else{rl.innerHTML=rec.map(n=>{const th=n.photo?`<img class="rn-thumb" src="${n.photo}" />`:`<div class="rn-icon">${n.mood||'📝'}</div>`;return `<div class="rn-item" onclick="openNW('${n.id}')">${th}<div style="flex:1;min-width:0"><div class="rn-title">${n.title||'(Tanpa Judul)'}</div><div class="rn-date">${fShort(n.ts)}</div><div class="rn-prev">${n.body||'...'}</div></div></div>`;}).join('');}
+  const mc={}; MOODS.forEach(m=>mc[m]=0); notes.forEach(n=>{if(n.mood&&mc[n.mood]!==undefined)mc[n.mood]++;});
+  const mx=Math.max(1,...Object.values(mc)), mb=document.getElementById('moodBox');
+  if(!notes.some(n=>n.mood)){mb.innerHTML='<div style="color:var(--ink-muted);font-size:.8rem;font-style:italic;text-align:center;padding:1rem 0">Belum ada data mood.</div>';}
+  else{mb.innerHTML=MOODS.map(m=>`<div class="mood-row"><span class="mood-em">${m}</span><div class="mood-bw"><div class="mood-bf" style="width:${Math.round(mc[m]/mx*100)}%;background:${MC[m]}"></div></div><span class="mood-cn">${mc[m]}</span></div>`).join('');}
+  const cw=document.getElementById('calWrap'), today=new Date(), nd=new Set(notes.map(n=>new Date(n.ts).toDateString()));
+  cw.innerHTML=Array.from({length:30},(_,i)=>{const d=new Date(today);d.setDate(today.getDate()-(29-i));return `<div class="cal-d ${nd.has(d.toDateString())?'has':''}" title="${d.toLocaleDateString('id-ID')}"></div>`;}).join('');
+}
+function openNW(id){goPage('write');openNote(id);}
+
+function renderSB() {
+  const q=(document.getElementById('sbQ')?.value||'').toLowerCase();
+  const list=q?notes.filter(n=>(n.title+n.body+n.label).toLowerCase().includes(q)):notes;
+  const sb=document.getElementById('sbScroll');
+  if(!list.length){sb.innerHTML=`<div style="text-align:center;padding:1.5rem;color:var(--ink-muted);font-size:.75rem;font-style:italic">${q?'Tidak ditemukan.':'Belum ada catatan~'}</div>`;return;}
+  sb.innerHTML=list.map(n=>{const th=n.photo?`<img class="ni-thumb" src="${n.photo}" />`:`<div class="ni-icon">${n.mood||'📝'}</div>`;return `<div class="ni ${n.id===currentId?'on':''}" onclick="openNote('${n.id}')"><div class="ni-head">${th}<span class="ni-title">${n.title||'(Tanpa Judul)'}</span></div><div class="ni-date">${fShort(n.ts)}</div><div class="ni-prev">${n.body||'...'}</div><div class="ni-actions"><button class="ni-act edit" onclick="event.stopPropagation();openEdit('${n.id}')" title="Edit">✏️</button><button class="ni-act del" onclick="event.stopPropagation();confirmDel('${n.id}')" title="Hapus">🗑</button></div></div>`;}).join('');
+}
+
+function openNote(id) {
+  currentId=id; const n=notes.find(x=>x.id===id); if(!n) return;
+  document.getElementById('noNote').style.display='none';
+  document.getElementById('edContent').style.display='flex';
+  document.getElementById('edTit').value=n.title;
+  document.getElementById('edBod').value=n.body;
+  document.getElementById('edDt').textContent=fFull(n.ts)+(n.updatedAt?'  •  diedit '+fShort(n.updatedAt):'');
+  document.getElementById('lblInp').value=n.label||'';
+  document.querySelectorAll('.mp').forEach(b=>b.classList.toggle('on',b.dataset.m===n.mood));
+  updMP(n.mood); updLP(n.label); setPBar(n.photo); pBarOpen=false; renderSB();
+}
+
+function openCreate() {
+  editingId=null; fMood=''; fPhoto=null;
+  document.getElementById('fTit').value=''; document.getElementById('fBod').value=''; document.getElementById('fLbl').value='';
+  document.querySelectorAll('.mf').forEach(b=>b.classList.remove('on')); resetFP();
+  document.getElementById('mTitle').textContent='✏️ Tulis Catatan Baru';
+  document.getElementById('mSubmit').textContent='💾 Simpan Catatan';
+  document.getElementById('mOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('fTit').focus(),80);
+}
+
+function openEdit(id) {
+  const n=notes.find(x=>x.id===id); if(!n) return;
+  editingId=id; fMood=n.mood||''; fPhoto=n.photo||null;
+  document.getElementById('fTit').value=n.title; document.getElementById('fBod').value=n.body; document.getElementById('fLbl').value=n.label||'';
+  document.querySelectorAll('.mf').forEach(b=>b.classList.toggle('on',b.dataset.m===n.mood));
+  if(n.photo){document.getElementById('pFI').src=n.photo;document.getElementById('pFI').classList.add('show');document.getElementById('pFP').style.display='none';document.getElementById('pFC').style.display='flex';}else resetFP();
+  document.getElementById('mTitle').textContent='✏️ Edit Catatan';
+  document.getElementById('mSubmit').textContent='💾 Perbarui Catatan';
+  document.getElementById('lbOvl').classList.remove('open');
+  document.getElementById('mOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('fTit').focus(),80);
+}
+
+function submitForm() {
+  const title=document.getElementById('fTit').value.trim(), body=document.getElementById('fBod').value.trim();
+  if(!title&&!body){const el=document.getElementById('fTit');el.style.borderColor='var(--rose)';el.focus();setTimeout(()=>el.style.borderColor='',1400);return;}
+  if(editingId){
+    const n=notes.find(x=>x.id===editingId); if(!n) return;
+    n.title=title;n.body=body;n.label=document.getElementById('fLbl').value.trim();n.mood=fMood;n.photo=fPhoto;n.updatedAt=Date.now();
+    save();closeM();if(currentId===editingId)openNote(editingId);refresh();toast('Catatan diperbarui ✨');
+  }else{
+    const n={id:gid(),title,body,label:document.getElementById('fLbl').value.trim(),mood:fMood,photo:fPhoto,ts:Date.now(),updatedAt:null};
+    notes.unshift(n);save();closeM();goPage('write');openNote(n.id);refresh();toast('Catatan baru tersimpan 💛');
+  }
+}
+
+function confirmDel(id) {
+  delTargetId=id; const n=notes.find(x=>x.id===id);
+  document.getElementById('dTit').textContent=n?(n.title||'(Tanpa Judul)'):'';
+  document.getElementById('dOverlay').classList.add('open');
+}
+function doDel() {
+  if(!delTargetId) return;
+  notes=notes.filter(x=>x.id!==delTargetId); save();
+  if(currentId===delTargetId){currentId=null;document.getElementById('edContent').style.display='none';document.getElementById('noNote').style.display='flex';}
+  delTargetId=null; closeD(); document.getElementById('lbOvl').classList.remove('open');
+  refresh(); toast('Catatan dihapus.');
+}
+
+function saveInline() {
+  if(!currentId) return; const n=notes.find(x=>x.id===currentId); if(!n) return;
+  n.title=document.getElementById('edTit').value; n.body=document.getElementById('edBod').value;
+  n.label=document.getElementById('lblInp').value; n.updatedAt=Date.now();
+  save();refresh();toast('Tersimpan 💛');
+}
+function pickM(m,btn) {
+  const was=btn.classList.contains('on');
+  document.querySelectorAll('.mp').forEach(b=>b.classList.remove('on'));
+  const mood=was?'':m; if(!was)btn.classList.add('on');
+  if(currentId){const n=notes.find(x=>x.id===currentId);if(n){n.mood=mood;save();renderSB();}}
+  updMP(mood);
+}
+function onLbl() {
+  const v=document.getElementById('lblInp').value; updLP(v);
+  document.getElementById('lblD').textContent=v||'—';
+  if(currentId){const n=notes.find(x=>x.id===currentId);if(n){n.label=v;save();}}
+}
+function updMP(m){const p=document.getElementById('edMP');if(m){p.textContent=m+' Mood';p.style.display='inline-block';}else p.style.display='none';}
+function updLP(l){const p=document.getElementById('edLP');if(l){p.textContent='# '+l;p.style.display='inline-block';}else p.style.display='none';}
+
+function togglePBar() {
+  if(!currentId) return; const n=notes.find(x=>x.id===currentId);
+  if(n&&n.photo){removePBar();return;}
+  pBarOpen=!pBarOpen;
+  document.getElementById('pZ').classList.toggle('show',pBarOpen);
+  document.getElementById('pD').style.display=pBarOpen?'block':'none';
+  document.getElementById('pI').classList.remove('show');
+  document.getElementById('pR').style.display='none';
+}
+document.getElementById('pD').addEventListener('click',()=>document.getElementById('pF').click());
+function handlePBar(e) {
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{const d=ev.target.result;setPBar(d);if(currentId){const n=notes.find(x=>x.id===currentId);if(n){n.photo=d;save();refresh();}}pBarOpen=false;};
+  r.readAsDataURL(f);
+}
+function setPBar(src) {
+  const pz=document.getElementById('pZ'),pi=document.getElementById('pI'),pd=document.getElementById('pD'),pr=document.getElementById('pR');
+  if(src){pi.src=src;pz.classList.add('show');pi.classList.add('show');pd.style.display='none';pr.style.display='flex';}
+  else{pi.src='';pz.classList.remove('show');pi.classList.remove('show');pd.style.display='none';pr.style.display='none';}
+}
+function removePBar() {
+  setPBar(null); if(currentId){const n=notes.find(x=>x.id===currentId);if(n){n.photo=null;save();refresh();}} pBarOpen=false;
+}
+document.getElementById('edTit').addEventListener('blur',()=>{if(currentId){const n=notes.find(x=>x.id===currentId);if(n){n.title=document.getElementById('edTit').value;save();renderSB();}}});
+document.getElementById('edBod').addEventListener('blur',()=>{if(currentId){const n=notes.find(x=>x.id===currentId);if(n){n.body=document.getElementById('edBod').value;save();}}});
+
+function renderGal() {
+  let list=notes.slice();
+  if(galF==='photo')list=list.filter(n=>n.photo);
+  else if(galF!=='all')list=list.filter(n=>n.mood===galF);
+  const gg=document.getElementById('galGrid'),ge=document.getElementById('galEmpty');
+  if(!list.length){gg.innerHTML='';ge.style.display='block';return;}
+  ge.style.display='none';
+  gg.innerHTML=list.map(n=>{const img=n.photo?`<img src="${n.photo}" alt="foto" />`:`<span style="opacity:.28">${n.mood||'📝'}</span>`;const mb=n.mood?`<div class="gc-mood">${n.mood}</div>`:'';const tg=n.label?`<span class="gc-tag"># ${n.label}</span>`:'';return `<div class="gc" onclick="openLB('${n.id}')"><div class="gc-img">${img}${mb}</div><div class="gc-actions"><button class="gca edit" onclick="event.stopPropagation();openEdit('${n.id}')" title="Edit">✏️</button><button class="gca del" onclick="event.stopPropagation();confirmDel('${n.id}')" title="Hapus">🗑</button></div><div class="gc-info"><div class="gc-title">${n.title||'(Tanpa Judul)'}</div><div class="gc-date">${fFull(n.ts)}</div><div class="gc-snip">${n.body||'...'}</div>${tg}</div></div>`;}).join('');
+}
+function setGF(f,btn){galF=f;document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderGal();}
+
+function openLB(id) {
+  lbId=id; const n=notes.find(x=>x.id===id); if(!n) return;
+  const li=document.getElementById('lbImg');
+  if(n.photo){li.src=n.photo;li.classList.add('show');}else{li.src='';li.classList.remove('show');}
+  document.getElementById('lbMd').textContent=n.mood||'';
+  document.getElementById('lbLb').textContent=n.label?('# '+n.label):'';
+  document.getElementById('lbTit').textContent=n.title||'(Tanpa Judul)';
+  document.getElementById('lbDt').textContent=fFull(n.ts)+(n.updatedAt?'  •  diedit '+fShort(n.updatedAt):'');
+  document.getElementById('lbTxt').textContent=n.body||'';
+  document.getElementById('lbOvl').classList.add('open');
+}
+function closeLb(){document.getElementById('lbOvl').classList.remove('open');lbId=null;}
+function closeLbBg(e){if(e.target===document.getElementById('lbOvl'))closeLb();}
+function lbEdit(){if(lbId)openEdit(lbId);}
+function lbDel(){if(lbId)confirmDel(lbId);}
+
+function handleFP(e) {
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{fPhoto=ev.target.result;document.getElementById('pFI').src=fPhoto;document.getElementById('pFI').classList.add('show');document.getElementById('pFP').style.display='none';document.getElementById('pFC').style.display='flex';};
+  r.readAsDataURL(f);
+}
+function clearFP(e){e.stopPropagation();fPhoto=null;resetFP();document.getElementById('pFF').value='';}
+function resetFP(){document.getElementById('pFI').src='';document.getElementById('pFI').classList.remove('show');document.getElementById('pFP').style.display='block';document.getElementById('pFC').style.display='none';}
+function setFM(m,btn){const was=btn.classList.contains('on');document.querySelectorAll('.mf').forEach(b=>b.classList.remove('on'));fMood=was?'':m;if(!was)btn.classList.add('on');}
+
+function closeM(){document.getElementById('mOverlay').classList.remove('open');editingId=null;}
+function closeMOvlBg(e){if(e.target===document.getElementById('mOverlay'))closeM();}
+function closeD(){document.getElementById('dOverlay').classList.remove('open');}
+function closeDOvlBg(e){if(e.target===document.getElementById('dOverlay'))closeD();}
+function refresh(){renderSB();renderGal();renderHome();}
+
+function newInspo() {
+  const el=document.getElementById('inspoTxt'); el.style.opacity='0';
+  setTimeout(()=>{el.textContent='"'+INSPO[Math.floor(Math.random()*INSPO.length)]+'"';el.style.transition='opacity .4s';el.style.opacity='1';},200);
+}
+function toast(msg) {
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeLb();closeM();closeD();}
+  if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();saveInline();}
+});
+
+load(); renderHome(); renderSB(); renderGal(); newInspo();
+</script>
+</body>
+</html>
